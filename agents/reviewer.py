@@ -1,3 +1,4 @@
+
 from agents.llm import llm
 
 
@@ -17,16 +18,28 @@ def reviewer_agent(state: dict) -> dict:
     4. Grammar
 
     Correct errors where possible.
-    Provide the improved final report.
+    Return the complete improved report.
     """
+
+    print("\n--- REVIEWER AGENT ---")
 
     response = llm.invoke(prompt)
 
-    print("\n--- REVIEWER AGENT ---")
+    final_report = response.content
+
+    # Keep the original report if the review response is empty.
+    if not final_report or not final_report.strip():
+        final_report = report
+        feedback = "Original report retained because reviewer response was empty."
+        approved = False
+    else:
+        feedback = "Report reviewed and improved."
+        approved = True
+
     print("Review completed.")
 
     return {
-        "final_report": response.content,
-        "feedback": "Report reviewed and improved.",
-        "approved": True
+        "final_report": final_report,
+        "feedback": feedback,
+        "approved": approved
     }
