@@ -4,11 +4,13 @@
 
 \## Project Overview
 
-This project demonstrates a multi-agent AI workflow using LangGraph and Python.
+
+
+This project demonstrates a multi-agent AI workflow built using Python, LangGraph, LangChain and Groq LLM.
 
 
 
-Four specialised AI agents work together to research a topic and generate a final reviewed report.
+Four specialised AI agents collaborate to process a research question and generate a structured, reviewed report.
 
 
 
@@ -18,11 +20,11 @@ Four specialised AI agents work together to research a topic and generate a fina
 
 1\. \*\*Planner Agent\*\* – Creates a research plan.
 
-2\. \*\*Researcher Agent\*\* – Collects information using an LLM.
+2\. \*\*Researcher Agent\*\* – Generates research findings using an LLM.
 
-3\. \*\*Writer Agent\*\* – Generates a structured report.
+3\. \*\*Writer Agent\*\* – Creates a structured research report.
 
-4\. \*\*Reviewer Agent\*\* – Reviews and improves the report.
+4\. \*\*Reviewer Agent\*\* – Reviews and improves the generated report.
 
 
 
@@ -35,6 +37,8 @@ User Question → Planner → Researcher → Writer → Reviewer → Final Repor
 
 
 \## Technologies Used
+
+
 
 \- Python
 
@@ -78,7 +82,9 @@ multi-agent-langgraph/
 
 ├── app.py
 
-├── .env
+├── requirements.txt
+
+├── README.md
 
 └── .gitignore
 
@@ -116,7 +122,7 @@ pip install -r requirements.txt
 
 
 
-Configure your Groq API key in a `.env` file:
+Create a `.env` file in the project directory and add your Groq API key:
 
 
 
@@ -144,17 +150,29 @@ python app.py
 
 
 
-Enter a research question and the agents will process it to generate a final report.
+Enter a research question and the four agents will process it to generate a final report.
+
+
+
+\## Important Note
+
+
+
+The generated report is AI-produced. Its factual claims and statistics should be independently verified before use.
 
 
 
 \## Author
+
+
 
 Appu Reddy
 
 
 
 \## GitHub Repository
+
+
 
 https://github.com/appureddy1102-cloud/multi-agent-langgraph
 
